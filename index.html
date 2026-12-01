@@ -68,6 +68,7 @@ const S=[
 const app=document.getElementById('app');let total=0,doneCount=0;
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function prog(){document.getElementById('pb').style.width=(doneCount/total*100)+'%';document.getElementById('pt').textContent=doneCount+' من '+total}
+function bd(t){return t.replace(/[A-Za-z0-9_.()=%*+\-<>;,'\[\]{}!&|\/ ]{3,}/g,m=>{const l=m.match(/^\s*/)[0],r=m.match(/\s*$/)[0];const c=m.trim();return c?l+'<bdi dir="ltr">'+c+'</bdi>'+r:m})}
 function eq(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 S.forEach((sec,si)=>{const d=document.createElement('section');d.className='sec';
  d.innerHTML='<h2>'+sec.t+'</h2><p>'+sec.d+'</p>';
@@ -75,7 +76,7 @@ S.forEach((sec,si)=>{const d=document.createElement('section');d.className='sec'
   const code=q.k==='code';
   c.innerHTML='<h3>'+q.h+'</h3>'+(q.p?'<pre>'+esc(q.p)+'</pre>':'')+
    (code?'<textarea spellcheck="false">'+esc(q.s)+'</textarea>':'<input placeholder="اكتب الناتج هنا" spellcheck="false" autocomplete="off">')+
-   '<div><button class="chk">تحقق</button><button class="alt hb">تلميح</button></div><div class="hint">'+q.hint+'</div><div class="res"></div>';
+   '<div><button class="chk">تحقق</button><button class="alt hb">تلميح</button></div><div class="hint">'+bd(q.hint)+'</div><div class="res"></div>';
   const inp=c.querySelector(code?'textarea':'input'),res=c.querySelector('.res'),hint=c.querySelector('.hint');let ok=false;
   c.querySelector('.hb').onclick=()=>hint.classList.toggle('show');
   c.querySelector('.chk').onclick=()=>{
@@ -86,7 +87,7 @@ S.forEach((sec,si)=>{const d=document.createElement('section');d.className='sec'
      pass=true;for(const [args,exp] of q.tests){const a=JSON.parse(JSON.stringify(args));const got=f(...a);
       if(!eq(got,exp)){pass=false;msg='جربت '+JSON.stringify(args).slice(1,-1)+' وطلعلي '+JSON.stringify(got)+' بدل '+JSON.stringify(exp)+(got===undefined?' (نسيت return؟)':'');break}}
     }catch(e){pass=false;msg='فيه خطأ في الكود: '+e.message}}
-   if(pass){res.className='res ok';res.innerHTML='✅ صح. '+q.ex;c.classList.add('done');if(!ok){ok=true;doneCount++;prog()}}
+   if(pass){res.className='res ok';res.innerHTML='✅ صح. '+bd(q.ex);c.classList.add('done');if(!ok){ok=true;doneCount++;prog()}}
    else{res.className='res no';res.textContent='❌ '+msg}
   };
   d.appendChild(c)});
