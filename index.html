@@ -20,13 +20,17 @@ pre{direction:ltr;text-align:left;background:#1e2a24;color:#e8f3ec;padding:10px;
 textarea,input{width:100%;direction:ltr;text-align:left;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfaf7}
 textarea{min-height:90px}
 button{font:inherit;border:0;border-radius:8px;padding:8px 14px;margin:8px 0 0 8px;cursor:pointer;background:var(--acc);color:#fff}
+.sol{display:none;margin-top:8px;direction:ltr;text-align:left;background:#eef3ef;border-radius:8px;padding:8px;font-weight:400;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}.sol.show{display:block}
+.top{max-width:720px;margin:6px auto 0;padding:0 16px;text-align:left}.top button{margin:0;font-size:.8rem;padding:4px 10px}
+@media(max-width:480px){button{padding:10px 14px}textarea{min-height:120px}}
 button.alt{background:#e8e2d4;color:var(--ink)}
 .res{margin-top:8px;font-weight:600}.ok{color:var(--acc)}.no{color:var(--bad)}
 .hint{display:none;margin-top:8px;background:#fff8e1;border-radius:8px;padding:8px;font-weight:400}
 .hint.show{display:block}
 </style></head><body>
 <header><h1>تمارين أساسيات JavaScript</h1>
-<p>اكتب إجابتك تحت كل سؤال واضغط "تحقق". لو علقت اضغط "تلميح". الأسئلة الأولى بتتوقع الناتج، والباقي بتكتب فيه كود.</p></header>
+<p>اكتب إجابتك تحت كل سؤال واضغط "تحقق". لو علقت اضغط "تلميح". الحل بيظهر بس لما تطلبه بزرار "اعرض الحل". الأسئلة الأولى بتتوقع الناتج، والباقي بتكتب فيه كود.</p></header>
+<div class="top"><button class="alt" id="reset">مسح الإجابات</button></div>
 <div class="bar"><div><i id="pb"></i></div><small id="pt">0 من 0</small></div>
 <main id="app"></main>
 <script>
@@ -40,54 +44,76 @@ const S=[
 {t:"2) الشروط (if / else)",d:"زي ما تقول: لو الدنيا مطرت خد شمسية، غير كده لأ.",
  q:[
  {k:"out",h:"إيه الناتج؟",p:"const age = 17;\nif (age >= 18) {\n  console.log('adult');\n} else {\n  console.log('minor');\n}",a:["minor"],hint:"17 أكبر من أو يساوي 18؟",ex:"17 مش >= 18 فدخل في else."},
- {k:"code",h:"اكتب دالة isEven(n) ترجع true لو الرقم زوجي وfalse لو فردي",s:"function isEven(n) {\n  \n}",fn:"isEven",tests:[[[4],true],[[7],false],[[0],true]],hint:"الباقي من القسمة على 2 بيطلع بالعلامة %. الزوجي باقيه صفر: n % 2 === 0",ex:"return n % 2 === 0; كفاية. الباقي صفر يعني زوجي."},
- {k:"code",h:"اكتب دالة grade(score): لو الدرجة 50 أو أكتر ترجع 'pass' وإلا ترجع 'fail'",s:"function grade(score) {\n  \n}",fn:"grade",tests:[[[80],"pass"],[[50],"pass"],[[49],"fail"]],hint:"if (score >= 50) return 'pass'; return 'fail';",ex:"لاحظ إن 50 نفسها ناجحة عشان استخدمنا >= مش >."}]},
+ {k:"code",h:"اكتب دالة isEven(n) ترجع true لو الرقم زوجي وfalse لو فردي",s:"function isEven(n) {\n  \n}",fn:"isEven",tests:[[[4],true],[[7],false],[[0],true]],hint:"الباقي من القسمة على 2 بتجيبه بالعلامة %. فكر: الزوجي باقيه كام؟ وبعدين ارجع نتيجة المقارنة دي.",ex:"return n % 2 === 0; كفاية. الباقي صفر يعني زوجي."},
+ {k:"code",h:"اكتب دالة grade(score): لو الدرجة 50 أو أكتر ترجع 'pass' وإلا ترجع 'fail'",s:"function grade(score) {\n  \n}",fn:"grade",tests:[[[80],"pass"],[[50],"pass"],[[49],"fail"]],hint:"اسأل نفسك: الدرجة أكبر من أو تساوي 50؟ لو آه ارجع نص، ولو لأ ارجع النص التاني.",ex:"لاحظ إن 50 نفسها ناجحة عشان استخدمنا >= مش >."}]},
 {t:"3) اللوبس (loops)",d:"اللوب بيكرر شغلة كذا مرة من غير ما تكتبها كل مرة. زي ما تقول: اعمل 10 ضغطات.",
  q:[
  {k:"out",h:"إيه الناتج؟ (اكتب الأرقام بينها مسافة)",p:"let out = '';\nfor (let i = 1; i <= 3; i++) {\n  out += i + ' ';\n}\nconsole.log(out.trim());",a:["1 2 3"],hint:"i بيبدأ من 1 ويزيد 1 كل مرة لحد 3.",ex:"اللوب لف 3 مرات: i=1 ثم 2 ثم 3."},
- {k:"code",h:"اكتب دالة sumTo(n) ترجع مجموع الأرقام من 1 لحد n. مثال sumTo(4) = 10",s:"function sumTo(n) {\n  \n}",fn:"sumTo",tests:[[[4],10],[[1],1],[[10],55]],hint:"اعمل متغير total = 0 وفي لوب من 1 لـ n ضيف i عليه، وبعدين return total.",ex:"let total=0; for(let i=1;i<=n;i++){ total+=i; } return total;"},
- {k:"code",h:"اكتب دالة countDown(n) ترجع نص فيه الأرقام من n لحد 1 بينها مسافة. مثال countDown(3) = '3 2 1'",s:"function countDown(n) {\n  \n}",fn:"countDown",tests:[[[3],"3 2 1"],[[1],"1"],[[5],"5 4 3 2 1"]],hint:"اللوب هنا بيبدأ من n وينقص: for (let i = n; i >= 1; i--). حط الأرقام في مصفوفة وبعدين .join(' ').",ex:"const r=[]; for(let i=n;i>=1;i--){ r.push(i);} return r.join(' ');"}]},
+ {k:"code",h:"اكتب دالة sumTo(n) ترجع مجموع الأرقام من 1 لحد n. مثال sumTo(4) = 10",s:"function sumTo(n) {\n  \n}",fn:"sumTo",tests:[[[4],10],[[1],1],[[10],55]],hint:"ابدأ بمتغير للمجموع قيمته صفر، وبعدين اعمل لوب بيعدي على الأرقام من 1 لحد n.",ex:"let total=0; for(let i=1;i<=n;i++){ total+=i; } return total;"},
+ {k:"code",h:"اكتب دالة countDown(n) ترجع نص فيه الأرقام من n لحد 1 بينها مسافة. مثال countDown(3) = '3 2 1'",s:"function countDown(n) {\n  \n}",fn:"countDown",tests:[[[3],"3 2 1"],[[1],"1"],[[5],"5 4 3 2 1"]],hint:"اللوب هنا بيبدأ من n وبينقص مش بيزيد. فكر: هتخزن الأرقام فين، وإزاي تحولها لنص بينها مسافة؟",ex:"const r=[]; for(let i=n;i>=1;i--){ r.push(i);} return r.join(' ');"}]},
 {t:"4) الدوال (functions)",d:"الدالة وصفة: بتديها مكونات (باراميترز) وبترجعلك النتيجة (return). مهم: return بترجع القيمة، console.log بس بتطبع.",
  q:[
  {k:"out",h:"إيه الناتج؟",p:"function double(x) {\n  return x * 2;\n}\nconsole.log(double(5) + 1);",a:["11"],hint:"double(5) بترجع 10 الأول.",ex:"10 + 1 = 11."},
- {k:"code",h:"اكتب دالة add(a, b) ترجع مجموعهم",s:"function add(a, b) {\n  \n}",fn:"add",tests:[[[2,3],5],[[-1,1],0],[[10,20],30]],hint:"return a + b;",ex:"return a + b; بس. لو نسيت return هترجع undefined."},
- {k:"code",h:"اكتب دالة discount(price, percent) ترجع السعر بعد الخصم. مثال discount(200, 10) = 180",s:"function discount(price, percent) {\n  \n}",fn:"discount",tests:[[[200,10],180],[[100,50],50],[[80,0],80]],hint:"قيمة الخصم = price * percent / 100، والسعر الجديد = price ناقص الخصم.",ex:"return price - price * percent / 100;"}]},
+ {k:"code",h:"اكتب دالة add(a, b) ترجع مجموعهم",s:"function add(a, b) {\n  \n}",fn:"add",tests:[[[2,3],5],[[-1,1],0],[[10,20],30]],hint:"الدالة لازم ترجع حاجة. إيه العملية اللي بين a وb؟",ex:"return a + b; بس. لو نسيت return هترجع undefined."},
+ {k:"code",h:"اكتب دالة discount(price, percent) ترجع السعر بعد الخصم. مثال discount(200, 10) = 180",s:"function discount(price, percent) {\n  \n}",fn:"discount",tests:[[[200,10],180],[[100,50],50],[[80,0],80]],hint:"احسب قيمة الخصم الأول: السعر مضروب في النسبة ومقسوم على 100. وبعدين فكر هتعمل بيها إيه.",ex:"return price - price * percent / 100;"}]},
 {t:"5) المصفوفات (arrays)",d:"المصفوفة قايمة مرتبة. زي قايمة مشتريات. أول عنصر ترتيبه 0 مش 1.",
  q:[
  {k:"out",h:"إيه الناتج؟",p:"const fruits = ['apple', 'banana', 'mango'];\nconsole.log(fruits[1]);",a:["banana"],hint:"العد بيبدأ من صفر.",ex:"fruits[0] تفاحة، fruits[1] موزة."},
- {k:"code",h:"اكتب دالة lastItem(arr) ترجع آخر عنصر في المصفوفة",s:"function lastItem(arr) {\n  \n}",fn:"lastItem",tests:[[[[1,2,3]],3],[[["a","b"]],"b"],[[[9]],9]],hint:"آخر عنصر ترتيبه arr.length - 1.",ex:"return arr[arr.length - 1];"},
- {k:"code",h:"اكتب دالة evens(arr) ترجع مصفوفة فيها الأرقام الزوجية بس. مثال evens([1,2,3,4]) = [2,4]",s:"function evens(arr) {\n  \n}",fn:"evens",tests:[[[[1,2,3,4]],[2,4]],[[[1,3]],[]],[[[6,8,9]],[6,8]]],hint:"استخدم arr.filter(n => n % 2 === 0)",ex:"return arr.filter(n => n % 2 === 0); الفلتر بيحتفظ بالعناصر اللي الشرط فيها true."},
- {k:"code",h:"اكتب دالة total(prices) ترجع مجموع كل الأرقام في المصفوفة",s:"function total(prices) {\n  \n}",fn:"total",tests:[[[[10,20,5]],35],[[[]],0],[[[7]],7]],hint:"لوب على المصفوفة وضيف كل رقم على متغير مجموع. أو reduce لو عارفها.",ex:"let t=0; for (const p of prices) { t+=p; } return t;"}]},
+ {k:"code",h:"اكتب دالة lastItem(arr) ترجع آخر عنصر في المصفوفة",s:"function lastItem(arr) {\n  \n}",fn:"lastItem",tests:[[[[1,2,3]],3],[[["a","b"]],"b"],[[[9]],9]],hint:"آخر عنصر ترتيبه إيه بالنسبة لطول المصفوفة؟ افتكر إن العد بيبدأ من صفر.",ex:"return arr[arr.length - 1];"},
+ {k:"code",h:"اكتب دالة evens(arr) ترجع مصفوفة فيها الأرقام الزوجية بس. مثال evens([1,2,3,4]) = [2,4]",s:"function evens(arr) {\n  \n}",fn:"evens",tests:[[[[1,2,3,4]],[2,4]],[[[1,3]],[]],[[[6,8,9]],[6,8]]],hint:"فيه دالة جاهزة على المصفوفات بتحتفظ بالعناصر اللي بتحقق شرط معين. دور على filter.",ex:"return arr.filter(n => n % 2 === 0); الفلتر بيحتفظ بالعناصر اللي الشرط فيها true."},
+ {k:"code",h:"اكتب دالة total(prices) ترجع مجموع كل الأرقام في المصفوفة",s:"function total(prices) {\n  \n}",fn:"total",tests:[[[[10,20,5]],35],[[[]],0],[[[7]],7]],hint:"محتاج متغير للمجموع، ولوب يعدي على كل رقم في المصفوفة.",ex:"let t=0; for (const p of prices) { t+=p; } return t;"}]},
 {t:"6) الأوبجكت (objects)",d:"الأوبجكت بطاقة بيانات: كل معلومة ليها اسم (key) وقيمة. زي بطاقة الهوية: الاسم والسن.",
  q:[
  {k:"out",h:"إيه الناتج؟",p:"const user = { name: 'Sara', age: 20 };\nuser.age = 21;\nconsole.log(user.name + ' ' + user.age);",a:["Sara 21"],hint:"السن اتغير قبل الطباعة.",ex:"حتى مع const تقدر تغير جوه الأوبجكت. اللي متقدرش تعمله هو إنك تحط أوبجكت تاني مكانه."},
- {k:"code",h:"اكتب دالة getName(person) ترجع اسم الشخص (الخاصية name)",s:"function getName(person) {\n  \n}",fn:"getName",tests:[[[{name:"Omar",age:5}],"Omar"],[[{name:"Lina"}],"Lina"]],hint:"person.name",ex:"return person.name;"},
- {k:"code",h:"اكتب دالة oldest(people) ترجع اسم أكبر شخص سناً من مصفوفة أوبجكتس. كل أوبجكت فيه name وage",s:"function oldest(people) {\n  \n}",fn:"oldest",tests:[[[[{name:"A",age:10},{name:"B",age:30},{name:"C",age:20}]],"B"],[[[{name:"Z",age:1}]],"Z"]],hint:"احتفظ بأكبر واحد لحد دلوقتي في متغير، ولف على الباقي وقارن age.",ex:"let best=people[0]; for(const p of people){ if(p.age>best.age) best=p; } return best.name;"},
- {k:"code",h:"اكتب دالة renameItem(items, id, newName): بتاخد مصفوفة أوبجكتس كل واحد فيه id وname، وتغير الاسم للي id بتاعه يساوي id المدخلة بس، وترجع المصفوفة. (ده كان من الحاجات اللي اتعثرت فيها قبل كده)",s:"function renameItem(items, id, newName) {\n  \n}",fn:"renameItem",tests:[[[[{id:1,name:"a"},{id:2,name:"b"}],2,"x"],[{id:1,name:"a"},{id:2,name:"x"}]],[[[{id:1,name:"a"}],1,"q"],[{id:1,name:"q"}]]],hint:"لف على العناصر، وجوه اللوب اعمل if (item.id === id) وغير الاسم بس هناك.",ex:"for (const item of items) { if (item.id === id) { item.name = newName; } } return items;"}]}
+ {k:"code",h:"اكتب دالة getName(person) ترجع اسم الشخص (الخاصية name)",s:"function getName(person) {\n  \n}",fn:"getName",tests:[[[{name:"Omar",age:5}],"Omar"],[[{name:"Lina"}],"Lina"]],hint:"الخاصية بتتقرا من الأوبجكت بنقطة بعدها اسم الخاصية.",ex:"return person.name;"},
+ {k:"code",h:"اكتب دالة oldest(people) ترجع اسم أكبر شخص سناً من مصفوفة أوبجكتس. كل أوبجكت فيه name وage",s:"function oldest(people) {\n  \n}",fn:"oldest",tests:[[[[{name:"A",age:10},{name:"B",age:30},{name:"C",age:20}]],"B"],[[[{name:"Z",age:1}]],"Z"]],hint:"احتفظ بأكبر واحد لحد دلوقتي في متغير، وقارن بيه كل عنصر وانت بتلف.",ex:"let best=people[0]; for(const p of people){ if(p.age>best.age) best=p; } return best.name;"},
+ {k:"code",h:"اكتب دالة renameItem(items, id, newName): بتاخد مصفوفة أوبجكتس كل واحد فيه id وname، وتغير الاسم للي id بتاعه يساوي id المدخلة بس، وترجع المصفوفة. (ده كان من الحاجات اللي اتعثرت فيها قبل كده)",s:"function renameItem(items, id, newName) {\n  \n}",fn:"renameItem",tests:[[[[{id:1,name:"a"},{id:2,name:"b"}],2,"x"],[{id:1,name:"a"},{id:2,name:"x"}]],[[[{id:1,name:"a"}],1,"q"],[{id:1,name:"q"}]]],hint:"لف على العناصر، وقبل ما تغير أي حاجة اسأل: هل ده العنصر المطلوب؟",ex:"for (const item of items) { if (item.id === id) { item.name = newName; } } return items;"}]}
 ];
 const app=document.getElementById('app');let total=0,doneCount=0;
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const KEY='js-drills-v1';let st={a:{},d:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function prog(){document.getElementById('pb').style.width=(doneCount/total*100)+'%';document.getElementById('pt').textContent=doneCount+' من '+total}
-function bd(t){return t.replace(/[A-Za-z0-9_.()=%*+\-<>;,'\[\]{}!&|\/ ]{3,}/g,m=>{const l=m.match(/^\s*/)[0],r=m.match(/\s*$/)[0];const c=m.trim();return c?l+'<bdi dir="ltr">'+c+'</bdi>'+r:m})}
+function bd(t){return esc(t).replace(/[A-Za-z0-9_.()=%*+\-<>;,'\[\]{}!&|\/ ]{3,}/g,m=>{const l=m.match(/^\s*/)[0],r=m.match(/\s*$/)[0];const c=m.trim();return c?l+'<bdi dir="ltr">'+c+'</bdi>'+r:m})}
+// isolated runner: runs user code in a Web Worker and kills it after a short time limit
+const WSRC="onmessage=function(e){var d=e.data;try{var f=new Function(d.code+'\\nreturn '+d.fn+';')();if(typeof f!=='function')throw new Error('الدالة '+d.fn+' مش موجودة');var out=[];for(var i=0;i<d.tests.length;i++){var a=JSON.parse(JSON.stringify(d.tests[i][0]));var got=f.apply(null,a);out.push(got===undefined?{u:1}:{v:got})}postMessage({ok:1,out:out})}catch(err){postMessage({err:String(err&&err.message||err)})}}";
+let wurl;try{wurl=URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'}))}catch(e){}
+function run(code,q){return new Promise(res=>{
+ if(!wurl)return res({err:'المتصفح مش بيدعم تشغيل الكود هنا'});
+ let w;try{w=new Worker(wurl)}catch(e){return res({err:'المتصفح مش بيدعم تشغيل الكود هنا'})}
+ const t=setTimeout(()=>{w.terminate();res({timeout:1})},2000);
+ w.onmessage=e=>{clearTimeout(t);w.terminate();res(e.data)};
+ w.onerror=e=>{clearTimeout(t);w.terminate();res({err:e.message||'خطأ في الكود'})};
+ w.postMessage({code:code,fn:q.fn,tests:q.tests})})}
 function eq(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+const clr=document.getElementById('reset');
+if(clr)clr.onclick=()=>{if(confirm('تمسح كل إجاباتك وتبدأ من الأول؟')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
 S.forEach((sec,si)=>{const d=document.createElement('section');d.className='sec';
  d.innerHTML='<h2>'+sec.t+'</h2><p>'+sec.d+'</p>';
- sec.q.forEach((q,qi)=>{total++;const c=document.createElement('div');c.className='q';
+ sec.q.forEach((q,qi)=>{total++;const id=si+'-'+qi;const c=document.createElement('div');c.className='q';
   const code=q.k==='code';
   c.innerHTML='<h3>'+q.h+'</h3>'+(q.p?'<pre>'+esc(q.p)+'</pre>':'')+
    (code?'<textarea spellcheck="false">'+esc(q.s)+'</textarea>':'<input placeholder="اكتب الناتج هنا" spellcheck="false" autocomplete="off">')+
-   '<div><button class="chk">تحقق</button><button class="alt hb">تلميح</button></div><div class="hint">'+bd(q.hint)+'</div><div class="res"></div>';
-  const inp=c.querySelector(code?'textarea':'input'),res=c.querySelector('.res'),hint=c.querySelector('.hint');let ok=false;
+   '<div><button class="chk">تحقق</button><button class="alt hb">تلميح</button><button class="alt sb">اعرض الحل</button></div><div class="hint">'+bd(q.hint||'')+'</div><div class="sol"></div><div class="res"></div>';
+  const inp=c.querySelector(code?'textarea':'input'),res=c.querySelector('.res'),hint=c.querySelector('.hint'),sol=c.querySelector('.sol'),chk=c.querySelector('.chk');let ok=false;
+  if(typeof st.a[id]==='string')inp.value=st.a[id];
+  inp.addEventListener('input',()=>{st.a[id]=inp.value;save()});
+  const win=()=>{res.className='res ok';res.innerHTML='✅ صح. '+bd(q.ex);c.classList.add('done');if(!ok){ok=true;doneCount++;prog()}};
+  if(st.d[id]&&typeof st.a[id]==='string')win();
   c.querySelector('.hb').onclick=()=>hint.classList.toggle('show');
-  c.querySelector('.chk').onclick=()=>{
+  c.querySelector('.sb').onclick=()=>{if(sol.classList.contains('show')){sol.classList.remove('show');return}
+   sol.textContent=code?q.ex:(q.a[0]+'\n'+q.ex);sol.classList.add('show')};
+  chk.onclick=async()=>{
    let pass=false,msg='';
    if(!code){const v=inp.value.trim().toLowerCase().replace(/\s+/g,' ');pass=q.a.some(x=>x.toLowerCase()===v);msg=pass?'':'لسه. ارجع للكود وتتبعه سطر سطر.'}
-   else{try{const f=new Function(inp.value+'\nreturn '+q.fn+';')();
-     if(typeof f!=='function')throw new Error('الدالة '+q.fn+' مش موجودة');
-     pass=true;for(const [args,exp] of q.tests){const a=JSON.parse(JSON.stringify(args));const got=f(...a);
-      if(!eq(got,exp)){pass=false;msg='جربت '+JSON.stringify(args).slice(1,-1)+' وطلعلي '+JSON.stringify(got)+' بدل '+JSON.stringify(exp)+(got===undefined?' (نسيت return؟)':'');break}}
-    }catch(e){pass=false;msg='فيه خطأ في الكود: '+e.message}}
-   if(pass){res.className='res ok';res.innerHTML='✅ صح. '+bd(q.ex);c.classList.add('done');if(!ok){ok=true;doneCount++;prog()}}
+   else{chk.disabled=true;res.className='res';res.textContent='بجرب...';
+    const r=await run(inp.value,q);chk.disabled=false;
+    if(r.timeout)msg='الكود وقف بعد ثانيتين. غالبا فيه لوب مبيخلصش. راجع شرط الوقف وإن المتغير بيتغير في كل لفة.';
+    else if(r.err)msg='فيه خطأ في الكود: '+r.err;
+    else{pass=true;for(let i=0;i<q.tests.length;i++){const[args,exp]=q.tests[i];const o=r.out[i],got=o.u?undefined:o.v;
+      if(!eq(got,exp)){pass=false;msg='جربت '+JSON.stringify(args).slice(1,-1)+' وطلعلي '+(got===undefined?'undefined':JSON.stringify(got))+' بدل '+JSON.stringify(exp)+(got===undefined?' (نسيت return؟)':'');break}}}}
+   if(pass){st.d[id]=1;save();win()}
    else{res.className='res no';res.textContent='❌ '+msg}
   };
   d.appendChild(c)});
